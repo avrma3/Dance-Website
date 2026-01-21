@@ -1,0 +1,49 @@
+extends base.pug
+
+block scripts
+  script(src='/static/index.js') 
+
+block style
+    style
+      include ../static/style.css
+
+block content
+    section#introSection
+        div Welcome to Anurag's Dance Academy
+        div.class Eat Sleep Dance Repeat.
+        div(style="margin-top: 30px; font-size: 20px; font-family: 'Inter', sans-serif; font-weight: 300; opacity: 0.8; animation: fadeInUp 1.8s ease-out 1s both; letter-spacing: 1px;") Professional Dance Training • Expert Instructors • Modern Facilities
+        
+    section#missionSection
+        h2 Our Mission
+        div.card 
+            h3 Dance Perfection 
+            div.card-box 
+                div.card-img 
+                    img(src="/static/4.png.avif", alt="Dance Perfection")
+
+                div.card-content 
+                    p Transform your passion into perfection with our expert instructors and world-class facilities        
+        div.card 
+            h3 Dance the way you like 
+            div.card-box 
+                div.card-img 
+                    img(src="/static/5.png", alt="Dance Freedom")
+
+                div.card-content 
+                    p Express yourself through various dance forms - from classical to contemporary     
+        div.card 
+            h3 Expert Teaching
+            div.card-box 
+                div.card-img 
+                    img(src="/static/6.png", alt="Expert Teaching")
+
+                div.card-content 
+                    p Learn from certified professionals with years of experience in dance education
+
+    section#sponsorsSection
+        h2 Our Sponsors
+        div#sponsors 
+            img(src="/static/logo1.png", alt="Sponsor 1", class="spimg")
+            img(src="/static/logo2.png", alt="Sponsor 2", class="spimg")
+            img(src="/static/logo3.png", alt="Sponsor 3", class="spimg")
+            img(src="/static/logo4.png", alt="Sponsor 4", class="spimg")

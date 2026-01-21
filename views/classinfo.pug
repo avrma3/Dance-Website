@@ -1,0 +1,387 @@
+
+extends base
+
+block style
+    link(rel="stylesheet", href="/static/style.css")
+    style.
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .admin-header h1 {
+            font-size: 48px;
+            color: #333;
+            font-family: "Playfair Display", serif;
+            margin-bottom: 10px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-button {
+            padding: 15px 30px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active,
+        .tab-button:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #667eea;
+            font-family: "Montserrat", sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #666;
+            font-family: "Inter", sans-serif;
+            margin-top: 10px;
+        }
+        
+        .data-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+        }
+        
+        .table-content {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .table-row {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            font-family: "Inter", sans-serif;
+        }
+        
+        .table-row:hover {
+            background: #f8f9fa;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-button {
+                width: 200px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+block content
+    div.admin-container
+        div.admin-header
+            h1 🎭 Admin Dashboard
+            p Welcome to Anurag's Dance Academy Management System
+        
+        div.admin-tabs
+            button.tab-button.active(data-tab="overview") Overview
+            button.tab-button(data-tab="students") Students
+            button.tab-button(data-tab="contacts") Contacts
+            button.tab-button(data-tab="newsletter") Newsletter
+            button.tab-button(data-tab="courses") Courses
+        
+        div#overview-tab.tab-content.active
+            div.stats-grid
+                div.stat-card
+                    div.stat-number#total-students 0
+                    div.stat-label Total Students
+                div.stat-card
+                    div.stat-number#total-contacts 0
+                    div.stat-label Contact Inquiries
+                div.stat-card
+                    div.stat-number#total-subscribers 0
+                    div.stat-label Newsletter Subscribers
+                div.stat-card
+                    div.stat-number#total-courses 0
+                    div.stat-label Active Courses
+        
+        div#students-tab.tab-content
+            div.data-table
+                div.table-header Students Enrolled
+                div.table-content
+                    div#students-loading.loading Loading students...
+                    div#students-data
+        
+        div#contacts-tab.tab-content
+            div.data-table
+                div.table-header Contact Inquiries
+                div.table-content
+                    div#contacts-loading.loading Loading contacts...
+                    div#contacts-data
+        
+        div#newsletter-tab.tab-content
+            div.data-table
+                div.table-header Newsletter Subscribers
+                div.table-content
+                    div#newsletter-loading.loading Loading subscribers...
+                    div#newsletter-data
+        
+        div#courses-tab.tab-content
+            div.data-table
+                div.table-header Dance Courses
+                div.table-content
+                    div#courses-loading.loading Loading courses...
+                    div#courses-data
+
+block scripts
+    script.
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    // Load data for the selected tab
+                    loadTabData(tabId);
+                });
+            });
+            
+            // Load initial data
+            loadTabData('overview');
+            
+            async function loadTabData(tabId) {
+                switch(tabId) {
+                    case 'overview':
+                        await loadOverviewData();
+                        break;
+                    case 'students':
+                        await loadStudentsData();
+                        break;
+                    case 'contacts':
+                        await loadContactsData();
+                        break;
+                    case 'newsletter':
+                        await loadNewsletterData();
+                        break;
+                    case 'courses':
+                        await loadCoursesData();
+                        break;
+                }
+            }
+            
+            async function loadOverviewData() {
+                try {
+                    const [students, contacts, newsletter, courses] = await Promise.all([
+                        fetch('/api/admin/students').then(r => r.json()),
+                        fetch('/api/admin/contacts').then(r => r.json()),
+                        fetch('/api/admin/newsletter').then(r => r.json()),
+                        fetch('/api/courses').then(r => r.json())
+                    ]);
+                    
+                    document.getElementById('total-students').textContent = students.students?.length || 0;
+                    document.getElementById('total-contacts').textContent = contacts.contacts?.length || 0;
+                    document.getElementById('total-subscribers').textContent = newsletter.subscribers?.length || 0;
+                    document.getElementById('total-courses').textContent = courses.courses?.length || 0;
+                } catch (error) {
+                    console.error('Error loading overview data:', error);
+                }
+            }
+            
+            async function loadStudentsData() {
+                try {
+                    const response = await fetch('/api/admin/students');
+                    const data = await response.json();
+                    
+                    document.getElementById('students-loading').style.display = 'none';
+                    
+                    if (data.success && data.students.length > 0) {
+                        const studentsHtml = data.students.map(student => `
+                            <div class="table-row">
+                                <strong>${student.name}</strong><br>
+                                Email: ${student.email}<br>
+                                Phone: ${student.phone}<br>
+                                Enrolled: ${new Date(student.joinDate).toLocaleDateString()}<br>
+                                Courses: ${student.enrolledCourses.length}
+                            </div>
+                        `).join('');
+                        
+                        document.getElementById('students-data').innerHTML = studentsHtml;
+                    } else {
+                        document.getElementById('students-data').innerHTML = '<div class="table-row">No students found</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading students:', error);
+                    document.getElementById('students-data').innerHTML = '<div class="table-row">Error loading students</div>';
+                }
+            }
+            
+            async function loadContactsData() {
+                try {
+                    const response = await fetch('/api/admin/contacts');
+                    const data = await response.json();
+                    
+                    document.getElementById('contacts-loading').style.display = 'none';
+                    
+                    if (data.success && data.contacts.length > 0) {
+                        const contactsHtml = data.contacts.map(contact => `
+                            <div class="table-row">
+                                <strong>${contact.name}</strong><br>
+                                Email: ${contact.email}<br>
+                                Phone: ${contact.phone}<br>
+                                Subject: ${contact.subject}<br>
+                                Date: ${new Date(contact.createdAt).toLocaleDateString()}<br>
+                                Status: ${contact.status}
+                            </div>
+                        `).join('');
+                        
+                        document.getElementById('contacts-data').innerHTML = contactsHtml;
+                    } else {
+                        document.getElementById('contacts-data').innerHTML = '<div class="table-row">No contacts found</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading contacts:', error);
+                    document.getElementById('contacts-data').innerHTML = '<div class="table-row">Error loading contacts</div>';
+                }
+            }
+            
+            async function loadNewsletterData() {
+                try {
+                    const response = await fetch('/api/admin/newsletter');
+                    const data = await response.json();
+                    
+                    document.getElementById('newsletter-loading').style.display = 'none';
+                    
+                    if (data.success && data.subscribers.length > 0) {
+                        const subscribersHtml = data.subscribers.map(subscriber => `
+                            <div class="table-row">
+                                Email: ${subscriber.email}<br>
+                                Status: ${subscriber.status}<br>
+                                Subscribed: ${new Date(subscriber.subscriptionDate).toLocaleDateString()}<br>
+                                Source: ${subscriber.source}
+                            </div>
+                        `).join('');
+                        
+                        document.getElementById('newsletter-data').innerHTML = subscribersHtml;
+                    } else {
+                        document.getElementById('newsletter-data').innerHTML = '<div class="table-row">No subscribers found</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading newsletter:', error);
+                    document.getElementById('newsletter-data').innerHTML = '<div class="table-row">Error loading newsletter</div>';
+                }
+            }
+            
+            async function loadCoursesData() {
+                try {
+                    const response = await fetch('/api/courses');
+                    const data = await response.json();
+                    
+                    document.getElementById('courses-loading').style.display = 'none';
+                    
+                    if (data.success && data.courses.length > 0) {
+                        const coursesHtml = data.courses.map(course => `
+                            <div class="table-row">
+                                <strong>${course.name}</strong><br>
+                                Category: ${course.category}<br>
+                                Instructor: ${course.instructor.name}<br>
+                                Capacity: ${course.capacity.current}/${course.capacity.maximum}<br>
+                                Monthly Fee: ₹${course.fees.monthly}<br>
+                                Level: ${course.level}
+                            </div>
+                        `).join('');
+                        
+                        document.getElementById('courses-data').innerHTML = coursesHtml;
+                    } else {
+                        document.getElementById('courses-data').innerHTML = '<div class="table-row">No courses found</div>';
+                    }
+                } catch (error) {
+                    console.error('Error loading courses:', error);
+                    document.getElementById('courses-data').innerHTML = '<div class="table-row">Error loading courses</div>';
+                }
+            }
+        });

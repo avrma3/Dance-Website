@@ -1,0 +1,50 @@
+
+
+extends base.pug
+
+block style
+    style
+      include ../static/style.css
+
+block content
+    section#aboutSection
+        h1 About Anurag's Dance Academy
+        div.about-content
+            div.about-text
+                h2 Our Story
+                p Founded with a passion for dance and a commitment to excellence, Anurag's Dance Academy has been nurturing talent and inspiring dancers for years. We believe that dance is not just movement, but a form of expression that transcends boundaries.
+                
+                h2 Our Vision
+                p To be India's premier dance academy where students discover their potential, develop their skills, and pursue their dreams in the world of dance.
+                
+                h2 What Makes Us Special
+                ul
+                    li Certified and experienced instructors
+                    li State-of-the-art dance studios
+                    li Personalized training programs
+                    li Performance opportunities
+                    li Supportive community environment
+            
+            div.about-image
+                img(src="/static/bg.2.jpg", alt="Dance Academy")
+    
+    section#teamSection
+        h2 Meet Our Team
+        div.team-grid
+            div.team-member
+                img(src="/static/Dance-Teacher 1.jpg", alt="Instructor 1")
+                h3 Anurag Sharma
+                p Founder & Head Instructor
+                p Classical & Contemporary Dance
+            
+            div.team-member
+                img(src="/static/Dance-Teacher 2.jpg", alt="Instructor 2")
+                h3 Priya Patel
+                p Senior Instructor
+                p Bollywood & Hip-Hop
+            
+            div.team-member
+                img(src="/static/Dncne-Teacher 4.jpg", alt="Instructor 3")
+                h3 Rajesh Kumar
+                p Dance Choreographer
+                p Street Dance & Breaking

@@ -1,0 +1,112 @@
+extends base.pug
+
+block style
+    style
+      include ../static/stylecontact.css
+
+block content
+    section#contactSection
+        h1 Contact Us
+        div.contact-intro
+            p Ready to start your dance journey? Get in touch with us today!
+        
+        div.contact-container
+            div.contact-info
+                h2 Get in Touch
+                div.contact-item
+                    i.fas.fa-map-marker-alt
+                    div
+                        h3 Location
+                        p 123 Dance Street, Bandra West
+                        p Mumbai, Maharashtra 400050
+                
+                div.contact-item
+                    i.fas.fa-phone
+                    div
+                        h3 Phone
+                        p +91 8085712528
+                        p +91 7049829618
+                
+                div.contact-item
+                    i.fas.fa-envelope
+                    div
+                        h3 Email
+                        p info@anuragsacademy.com
+                        p admissions@anuragsacademy.com
+                
+                div.contact-item
+                    i.fas.fa-clock
+                    div
+                        h3 Hours
+                        p Monday - Friday: 9:00 AM - 9:00 PM
+                        p Saturday: 9:00 AM - 6:00 PM
+                        p Sunday: 10:00 AM - 4:00 PM
+            
+            div.contact-form
+                h2 Send us a Message
+                form#contactForm
+                    div.form-group
+                        label(for="name") Full Name *
+                        input#name(type="text", name="name", required)
+                    
+                    div.form-group
+                        label(for="email") Email Address *
+                        input#email(type="email", name="email", required)
+                    
+                    div.form-group
+                        label(for="phone") Phone Number
+                        input#phone(type="tel", name="phone")
+                    
+                    div.form-group
+                        label(for="class") Interested Class
+                        select#class(name="class")
+                            option(value="") Select a class
+                            option(value="classical") Classical Dance
+                            option(value="contemporary") Contemporary Dance
+                            option(value="hiphop") Hip-Hop & Street Dance
+                            option(value="bollywood") Bollywood Dance
+                            option(value="multiple") Multiple Classes
+                    
+                    div.form-group
+                        label(for="experience") Dance Experience
+                        select#experience(name="experience")
+                            option(value="") Select experience level
+                            option(value="beginner") Beginner
+                            option(value="intermediate") Intermediate
+                            option(value="advanced") Advanced
+                            option(value="professional") Professional
+                    
+                    div.form-group
+                        label(for="message") Message
+                        textarea#message(name="message", rows="5", placeholder="Tell us about your dance goals and any questions you have...")
+                    
+                    button.submit-btn(type="submit") Send Message
+    
+    section#mapSection
+        h2 Find Us
+        div.map-container
+            // Placeholder for map - in real implementation, you would integrate Google Maps
+            div.map-placeholder
+                i.fas.fa-map-marked-alt
+                p Interactive Map Coming Soon
+                p 123 Dance Street, Bandra West, Mumbai, Maharashtra 400050
+
+block scripts
+    script.
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.name || !data.email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            this.reset();
+        });

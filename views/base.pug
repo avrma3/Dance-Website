@@ -1,0 +1,90 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    meta(name="description", content=description)
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Dancing+Script:wght@400;500;600;700&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oswald:wght@200;300;400;500;600;700&display=swap")
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap")
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css")
+    block style
+
+  body
+    // Navigation
+    nav#navbar
+      ul
+        li
+          a#logo(href="/")
+            div(style="width: 45px; height: 45px; background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-right: 12px; font-size: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);") A
+            | Anurag's Dance Academy
+        li: a(href="/") Home
+        li: a(href="/about") About
+        li: a(href="/services") Classes
+        li: a(href="/contact") Contact
+    
+    // Main content
+    main
+      block content
+    
+    // Footer
+    footer#footer
+      div.footer-container
+        div.footer-section
+          h3 Anurag's Dance Academy
+          p Your premier destination for professional dance education. Transform your passion into perfection with our expert guidance.
+          div.contact-info
+            div.contact-item
+              i.fas.fa-map-marker-alt
+              span 123 Dance Street, Mumbai, India
+            div.contact-item
+              i.fas.fa-phone
+              span +91 9876543210
+            div.contact-item
+              i.fas.fa-envelope
+              span info@anuragdanceacademy.com
+        
+        div.footer-section
+          h3 Quick Links
+          ul
+            li: a(href="/") Home
+            li: a(href="/about") About Us
+            li: a(href="/services") Classes
+            li: a(href="/contact") Contact
+            li: a(href="#") Gallery
+            li: a(href="#") Events
+        
+        div.footer-section
+          h3 Dance Styles
+          ul
+            li Classical Dance
+            li Contemporary
+            li Hip-Hop
+            li Bollywood
+            li Jazz
+            li Ballet
+        
+        div.footer-section
+          h3 Connect With Us
+          div.social-links
+            a(href="#", title="Facebook"): i.fab.fa-facebook-f
+            a(href="#", title="Instagram"): i.fab.fa-instagram
+            a(href="#", title="YouTube"): i.fab.fa-youtube
+            a(href="#", title="Twitter"): i.fab.fa-twitter
+            a(href="#", title="LinkedIn"): i.fab.fa-linkedin-in
+          div.newsletter
+            h4 Newsletter
+            p Stay updated with our latest classes and events
+            div.newsletter-form
+              input(type="email", placeholder="Enter your email")
+              button(type="submit") Subscribe
+      
+      div.footer-bottom
+        div.footer-bottom-content
+          p &copy; 2025 Anurag's Dance Academy. All rights reserved.
+          div.footer-links
+            a(href="#") Privacy Policy
+            a(href="#") Terms of Service
+            a(href="#") Careers
+    
+    block scripts

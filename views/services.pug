@@ -1,0 +1,123 @@
+extends base.pug
+
+block style
+    style
+      include ../static/style.css
+
+block content
+    section#servicesSection
+        h1 Our Dance Classes
+        div.services-intro
+            p Discover your passion with our comprehensive range of dance classes designed for all ages and skill levels.
+        
+        div.classes-grid
+            div.class-card
+                div.class-image
+                    img(src="/static/1.png", alt="Classical Dance")
+                div.class-info
+                    h3 Classical Dance
+                    p Master the traditional art forms including Bharatanatyam, Kathak, and Odissi
+                    ul
+                        li Beginner to Advanced levels
+                        li Traditional techniques
+                        li Cultural heritage
+                        li Performance opportunities
+                    div.class-price ₹2,500/month
+                    a.enroll-btn(href="/contact") Enroll Now
+            
+            div.class-card
+                div.class-image
+                    img(src="/static/2.png", alt="Contemporary Dance")
+                div.class-info
+                    h3 Contemporary Dance
+                    p Express yourself through modern contemporary dance movements
+                    ul
+                        li Creative expression
+                        li Fluid movements
+                        li Emotional storytelling
+                        li Choreography training
+                    div.class-price ₹2,200/month
+                    a.enroll-btn(href="/contact") Enroll Now
+            
+            div.class-card
+                div.class-image
+                    img(src="/static/3.png", alt="Hip-Hop Dance")
+                div.class-info
+                    h3 Hip-Hop & Street Dance
+                    p Learn the latest hip-hop moves and street dance styles
+                    ul
+                        li Urban dance styles
+                        li Breaking & Popping
+                        li Freestyle training
+                        li Battle preparation
+                    div.class-price ₹2,000/month
+                    a.enroll-btn(href="/contact") Enroll Now
+            
+            div.class-card
+                div.class-image
+                    img(src="/static/4.png", alt="Bollywood Dance")
+                div.class-info
+                    h3 Bollywood Dance
+                    p Dance to the rhythm of Bollywood music and culture
+                    ul
+                        li Popular film choreography
+                        li Expressive movements
+                        li Cultural fusion
+                        li Group performances
+                    div.class-price ₹1,800/month
+                    a.enroll-btn(href="/contact") Enroll Now
+    
+    section#scheduleSection
+        h2 Class Schedule
+        div.schedule-table
+            table
+                thead
+                    tr
+                        th Time
+                        th Monday
+                        th Tuesday
+                        th Wednesday
+                        th Thursday
+                        th Friday
+                        th Saturday
+                tbody
+                    tr
+                        td 9:00 AM
+                        td Classical
+                        td Hip-Hop
+                        td Contemporary
+                        td Classical
+                        td Bollywood
+                        td Open Practice
+                    tr
+                        td 11:00 AM
+                        td Contemporary
+                        td Classical
+                        td Hip-Hop
+                        td Bollywood
+                        td Contemporary
+                        td Workshops
+                    tr
+                        td 2:00 PM
+                        td Hip-Hop
+                        td Bollywood
+                        td Classical
+                        td Contemporary
+                        td Hip-Hop
+                        td Performances
+                    tr
+                        td 4:00 PM
+                        td Bollywood
+                        td Contemporary
+                        td Bollywood
+                        td Hip-Hop
+                        td Classical
+                        td Competitions
+                    tr
+                        td 6:00 PM
+                        td Private Classes
+                        td Private Classes
+                        td Private Classes
+                        td Private Classes
+                        td Private Classes
+                        td Events
